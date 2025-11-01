@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Firewala Smart Security</title>
+
+<!-- Remixicon for icons -->
+<link href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css" rel="stylesheet">
+
+<style>
+:root{
+  --primary:#ff4d4d;
+  --secondary:#ff884d;
+  --white:#fff;
+  --dark:#222;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:"Poppins",sans-serif;
+  color:var(--white);
+  overflow-x:hidden;
+  background:linear-gradient(270deg,var(--primary),var(--secondary));
+  background-size:400% 400%;
+  animation:gradientMove 12s ease infinite;
+}
+@keyframes gradientMove{
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+
+/* Header */
+header{
+  position:fixed;
+  top:0;
+  width:100%;
+  background:rgba(0,0,0,0.3);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0.8rem 1rem;
+  z-index:1000;
+}
+header img{width:70px;}
+nav{
+  display:flex;
+  align-items:center;
+  transition:all 0.3s ease;
+}
+nav a{
+  color:white;
+  margin-left:1rem;
+  text-decoration:none;
+  font-weight:600;
+  transition:0.3s;
+}
+nav a:hover{color:var(--secondary);}
+
+/* Hamburger Menu Button */
+.menu-btn{
+  display:none;
+  flex-direction:column;
+  justify-content:space-between;
+  width:28px;
+  height:20px;
+  cursor:pointer;
+}
+.menu-btn span{
+  height:3px;
+  width:100%;
+  background:white;
+  border-radius:5px;
+  transition:0.3s;
+}
+
+/* Offer Box */
+section{padding:6rem 1.5rem 3rem;}
+.offer-box{
+  background:rgba(255,255,255,0.15);
+  padding:1rem;
+  border-radius:10px;
+  margin:1rem auto;
+  max-width:400px;
+  animation:fadeInUp 0.8s ease;
+}
+.timer{font-weight:600;font-size:1.1rem;letter-spacing:1px;}
+@keyframes fadeInUp{
+  from{opacity:0;transform:translateY(30px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+/* Services */
+.services{display:grid;gap:1rem;max-width:1000px;margin:auto;}
+.service-card{
+  background:var(--white);color:var(--dark);
+  border-radius:1rem;padding:1rem;
+  box-shadow:0 4px 15px rgba(0,0,0,0.2);
+  transition:transform 0.3s;
+  opacity:0;transform:translateY(50px);
+}
+.service-card.show{opacity:1;transform:translateY(0);}
+.service-card h3{color:var(--primary);}
+
+/* Contact Form */
+.form-container{
+  background:var(--white);color:var(--dark);
+  padding:1.5rem;border-radius:1rem;
+  max-width:400px;margin:2rem auto;
+  box-shadow:0 4px 15px rgba(0,0,0,0.2);
+  animation:fadeInUp 0.8s ease;
+  opacity:0;transform:translateY(50px);
+}
+.form-container.show{opacity:1;transform:translateY(0);}
+input,textarea{
+  width:100%;padding:0.8rem;margin:0.5rem 0;
+  border:1px solid #ccc;border-radius:8px;font-size:1rem;outline:none;
+}
+input:focus,textarea:focus{border-color:var(--primary);}
+button{
+  width:100%;background:var(--primary);
+  color:var(--white);border:none;
+  padding:0.9rem;font-size:1rem;border-radius:8px;
+  cursor:pointer;transition:0.3s;margin-top:0.5rem;
+}
+button:hover{background:#e63c3c;transform:translateY(-2px);}
+.ticket-msg{font-size:0.95rem;color:green;display:none;margin-top:0.6rem;}
+footer{
+  height: 80px;
+  margin-top:2rem;
+  font-size:0.85rem;
+  opacity:0.8;
+  background-color: rgba(89, 89, 89, 0.15);
+  text-align:center;
+  padding-top: 35px;
+}
+
+/* Floating buttons (ICON ONLY) */
+.float-btns{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  z-index:1000;
+}
+.float-btns a{
+  width:55px;
+  height:55px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:1.8rem;
+  color:white;
+  text-decoration:none;
+  box-shadow:0 4px 10px rgba(0,0,0,0.3);
+  transition:0.3s;
+  animation:popIn 0.6s ease;
+}
+.float-btns a:hover{transform:scale(1.1);}
+.float-btns .whatsapp{background:#25D366;}
+.float-btns .call{background:#0A66C2;}
+
+@keyframes popIn{
+  from{transform:scale(0);opacity:0;}
+  to{transform:scale(1);opacity:1;}
+}
+
+/* Responsive Navbar */
+@media(max-width:768px){
+
+  .service-card{
+    height: 130px;
+  }
+
+  .float-btns a{
+    width: 35px;
+    height: 35px;
+  }
+  .menu-btn{display:flex;}
+  nav{
+    position:absolute;
+    top:70px;
+    right:0;
+    background:rgba(0,0,0,0.8);
+    flex-direction:column;
+    width:200px;
+    text-align:center;
+    padding:1rem 0;
+    transform:translateX(100%);
+  }
+  nav.active{transform:translateX(0);}
+  nav a{margin:1rem 0;}
+  .menu-btn.active span:nth-child(1){transform:rotate(45deg) translateY(8px);}
+  .menu-btn.active span:nth-child(2){opacity:0;}
+  .menu-btn.active span:nth-child(3){transform:rotate(-45deg) translateY(-8px);}
+}
+@media(min-width:768px){
+  .services{grid-template-columns:repeat(3,1fr);}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <img src="https://thefirewala.com/assets/img/logo.png" alt="Firewala Logo"/>
+  
+  <!-- Hamburger Button -->
+  <div class="menu-btn" id="menu-btn">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+
+  <!-- Navigation Links -->
+  <nav id="nav-links">
+    <a href="#home">Home</a>
+    <a href="#services">Services</a>
+    <a href="#offers">Offers</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<section id="home">
+<h1 style="text-align: center;">🔥 Firewala Smart Security</h1>
+<p style="text-align: center;">Protect your home & business with next-gen firewalls</p>
+<div class="offer-box" id="offers">
+<h2 style="text-align: center;">🎉 Limited-Time Offer: Flat 20% OFF</h2>
+<p style="text-align: center;">Offer ends in:</p>
+<div class="timer" id="countdown" style="text-align: center;"></div>
+</div>
+</section>
+
+<section id="services" class="services">
+<div class="service-card"><h3>Smart Firewalls</h3><p>Advanced protection for your business network with real-time threat detection.</p></div>
+<div class="service-card"><h3>CCTV & Monitoring</h3><p>High-quality surveillance with remote access and cloud storage integration.</p></div>
+<div class="service-card"><h3>IoT Device Security</h3><p>Protect your smart devices from hacking and unauthorized access.</p></div>
+<div class="service-card"><h3>CCTV & Monitoring</h3><p>High-quality surveillance with remote access and cloud storage integration.</p></div>
+<div class="service-card"><h3>IoT Device Security</h3><p>Protect your smart devices from hacking and unauthorized access.</p></div>
+<div class="service-card"><h3>Smart Firewalls</h3><p>Advanced protection for your business network with real-time threat detection.</p></div>
+</section>
+
+<section id="contact" class="form-container">
+<h2>Generate Your Ticket</h2>
+<form action="https://formsubmit.co/YOUR_EMAIL" method="POST" onsubmit="return generateTicketID()">
+<input type="text" name="name" placeholder="Your Name" required/>
+<input type="email" name="email" placeholder="Your Email" required/>
+<input type="text" name="phone" placeholder="Your Phone" required/>
+<textarea name="message" placeholder="Tell us your requirement..." required></textarea>
+<input type="hidden" name="ticket_id" id="ticket_id"/>
+<input type="hidden" name="campaign" value="Ad Campaign - Oct 2025"/>
+<input type="hidden" name="_subject" value="🔥 New Firewala Ticket Generated"/>
+<input type="hidden" name="_next" value="https://thefirewala.com/thank-you.html"/>
+<button type="submit">Generate Ticket</button>
+</form>
+<p class="ticket-msg" id="ticket-msg"></p>
+</section>
+
+<footer>© 2025 Firewala | Smart Security Solutions</footer>
+
+<!-- Floating Icon Buttons -->
+<div class="float-btns">
+  <a href="https://wa.me/911234567890" target="_blank" class="whatsapp"><i class="ri-whatsapp-fill"></i></a>
+  <a href="tel:+911234567890" class="call"><i class="ri-phone-fill"></i></a>
+</div>
+
+<script>
+// Countdown Timer
+const endDate=new Date("Nov 5,2025 23:59:59").getTime();
+setInterval(()=>{
+  const now=new Date().getTime();
+  const diff=endDate-now;
+  const days=Math.floor(diff/(1000*60*60*24));
+  const hours=Math.floor((diff%(1000*60*60*24))/(1000*60*60));
+  const mins=Math.floor((diff%(1000*60*60))/(1000*60));
+  const secs=Math.floor((diff/1000)%60);
+  document.getElementById("countdown").innerHTML=diff>0?`${days}d ${hours}h ${mins}m ${secs}s`:"Offer Expired!";
+},1000);
+
+// Ticket ID Generator
+function generateTicketID(){
+  const ticket="FW-"+Math.floor(Math.random()*9000+1000);
+  document.getElementById("ticket_id").value=ticket;
+  const msg=document.getElementById("ticket-msg");
+  msg.innerText=`✅ Ticket ${ticket} generated successfully! We'll contact you soon.`;
+  msg.style.display="block";
+  return true;
+}
+
+// Scroll Animation
+const observer=new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add('show');
+    }
+  });
+},{threshold:0.2});
+document.querySelectorAll('.service-card,.form-container').forEach(el=>observer.observe(el));
+
+// Mobile Menu Toggle
+const menuBtn=document.getElementById('menu-btn');
+const navLinks=document.getElementById('nav-links');
+menuBtn.addEventListener('click',()=>{
+  menuBtn.classList.toggle('active');
+  navLinks.classList.toggle('active');
+});
+</script>
+</body>
+</html>
